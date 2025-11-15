@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=10.0">
+    <title>Zentrum für Integrative Psychiatrie Hauptseite</title>
+    <link rel="stylesheet" href="globals.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <a href="#main" class="skip">Zum Hauptinhalt springen</a>
+
+        <!-- Top blue bar: logo + language links -->
+        <div class="header-bar">
+            <a href="#" class="logo" aria-label="Zentrum für Integrative Psychiatrie Startseite">
+                <img src="icons/Logo_ZIP.svg" alt="Zentrum für Integrative Psychiatrie" class="site-logo">
+            </a>
+
+            <!-- Full-width search row -->
+            <form class="search-form" role="search" aria-label="Suche">
+                <input type="search" placeholder="Suche" aria-label="Suche" class="search-input">
+                <button type="submit" aria-label="Suchen" class="search-button">
+                    <!-- use the provided SVG icon -->
+                    <img src="icons/search.svg" alt="Suchen" class="search-icon" width="22" height="22">
+                </button>
+            </form>
+
+            <!-- language links (will hide on narrow / high zoom) -->
+            <nav class="header-links" aria-label="Schnellzugriff">
+                <a href="#" class="plain-language"><span class="plain-language-text">Leichte Sprache</span></a>
+                <a href="#" class="sign-language">
+                    <span class="sign-language-icon" aria-hidden="true">
+                        <!-- your SVG unchanged -->
+                    </span>
+                    <span class="sign-language-text">Gebärdensprache</span>
+                </a>
+                <a href="#" class="language">Deutsch</a>
+            </nav>
+        </div>
+
+
+
+        <!-- Main nav with “More” overflow -->
+        <nav class="main-nav" aria-label="Hauptnavigation">
+            <ul>
+                <li><a href="/" class="active" aria-current="page">Hauptseite</a></li>
+
+                <!-- items that will move under “More” on narrow -->
+                <li class="hide-on-narrow"><a href="#">Das Team</a></li>
+                <li class="hide-on-narrow"><a href="#">Kontakt</a></li>
+
+                <!-- More menu (only shows on narrow) -->
+                <li class="more">
+                    <details>
+                        <summary aria-label="Weitere Menüpunkte">Mehr ▾</summary>
+                        <ul class="more-menu">
+                            <li><a href="#">Das Team</a></li>
+                            <li><a href="#">Kontakt</a></li>
+                        </ul>
+                    </details>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main">
+        <section class="sprechstunden-notaufnahme">
+            <article class="notaufnahme">
+                <h1><span class="notfall-icon" aria-hidden="true"></span>Notfall</h1>
+                <p>Immer geöffnet 24/7</p>
+                <p>Im Notfall erreichen Sie uns hier:</p>
+                <article class="orte">
+                    <article class="ort">
+                        <h2>Kiel</h2>
+                        <p class="icon-row">
+                            <span class="icon-label" aria-label="Telefon">
+                                <img src="icons/ion_call.svg" alt="Telefon" width="26" height="25">
+                                <span class="icon-text">Telefon</span>
+                            </span>
+                            <a href="tel:043150098324">0431 500-98324</a>
+                        </p>
+                        <p class="icon-row">
+                            <span class="icon-label" aria-label="Adresse">
+                                <img src="icons/location.svg" alt="Adresse" width="26" height="25">
+                                <span class="icon-text">Adresse</span>
+                            </span>
+                            <a href="#">Niemansweg 147<br>Haus 11<br>24105 Kiel</a>
+                        </p>
+                    </article>
+                    <article class="ort">
+                        <h2>Lübeck</h2>
+                        <p class="icon-row">
+                            <span class="icon-label" aria-label="Telefon">
+                                <img src="icons/ion_call.svg" alt="Telefon" width="26" height="25">
+                                <span class="icon-text">Telefon</span>
+                            </span>
+                            <a href="tel:043150098324">0431 500-98324</a>
+                        </p>
+                        <p class="icon-row">
+                            <span class="icon-label" aria-label="Adresse">
+                                <img src="icons/location.svg" alt="Adresse" width="26" height="25">
+                                <span class="icon-text">Adresse</span>
+                            </span>
+                            <a href="#">Ratzeburgeralle 160<br>Haus B2.32<br>23538 Lübeck</a>
+                        </p>
+                    </article>
+                </article>
+            </article>
+            <article class="sprechstunden">
+                <h1>Offene Sprechstunden</h1>
+                <p>Geöffnet von Montag bis Freitag von 9.00 bis 11.00 Uhr</p>
+                <p>Für Offene Sprechstunden erreichen Sie uns hier:</p>
+                <article class="orte">
+                    <article class="ort">
+                        <h2>Kiel</h2>
+                        <p class="icon-row">
+                            <span class="icon-label" aria-label="Telefon">
+                                <img src="icons/ion_call.svg" alt="Telefon">
+                                <span class="icon-text">Telefon</span>
+                            </span>
+                            <a href="tel:043150098501">0431 500-98501</a>
+                        </p>
+                        <p class="icon-row">
+                            <span class="icon-label" aria-label="Adresse">
+                                <img src="icons/location.svg" alt="Adresse" width="26" height="25">
+                                <span class="icon-text">Adresse</span>
+                            </span>
+                            <a href="#">Kirchenstraße U27<br>24105 Kiel</a>
+                        </p>
+                    </article>
+                    <article class="ort">
+                        <h2>Lübeck</h2>
+                        <p class="icon-row">
+                            <span class="icon-label" aria-label="Telefon">
+                                <img src="icons/ion_call.svg" alt="Telefon" width="26" height="25">
+                                <span class="icon-text">Telefon</span>
+                            </span>
+                            <a href="tel:043150098307">0431 500-98307</a>
+                        </p>
+                        <p class="icon-row">
+                            <span class="icon-label" aria-label="Adresse">
+                                <img src="icons/location.svg" alt="Adresse" width="26" height="25">
+                                <span class="icon-text">Adresse</span>
+                            </span>
+                            <a href="#">Ratzeburgeralle 160 <br>Haus B2.32<br>23538 Lübeck</a>
+                        </p>
+                    </article>
+                </article>
+            </article>
+        </section>
+        <section class="info-boxes">
+            <article class="info-box">
+                <a href="#">
+                    <h3>Hilfe von A bis Z</h3>
+                    <p>Finde die Ursachen, Symptome und Hilfreiche tipps hier lorem ipsum dolor</p>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </article>
+            <article class="info-box">
+                <a href="#">
+                    <h3>Im Notfall</h3>
+                    <p>Bekomme dringend Hilfe für deine seelische Gesundheit</p>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </article>
+        </section>
+    </main>

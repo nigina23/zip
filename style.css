@@ -1,0 +1,638 @@
+/* === Global basics === */
+html {
+  box-sizing: border-box;
+}
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+html, body {
+  overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* === Header container colors and spacing === */
+.site-header {
+  background: #003764; /* NHS blue */
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  position: relative;       /* für sauberes Layering */
+  z-index: 2000;
+}
+
+/* === Logo row === */
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #ffffff;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  text-decoration: none;
+}
+.logo span {
+  font-weight: 700;
+  font-family: Arial, sans-serif;
+}
+
+/* site logo image sizing */
+.site-logo {
+  height: 42px;
+  width: auto;
+  display: block;
+}
+
+@media (max-width: 400px) {
+  .site-logo { height: 36px; }
+}
+
+/* === Search bar row === */
+.search-form {
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 640px;
+  margin: 12px auto;
+  padding: 0;
+  border-radius: 8px;
+  background-clip: padding-box;
+  overflow: visible;
+}
+
+/* optional smaller modifier if you need a narrower search on some pages */
+.search-form--narrow { max-width: 480px; }
+
+/* On very small screens, allow the search to take most of the width */
+@media (max-width: 480px) {
+  .search-form { max-width: calc(100% - 24px); margin: 12px 12px; }
+  .search-input { padding: 10px; }
+  .search-button { height: 44px; }
+}
+
+.search-input {
+  flex: 1;
+  padding: 12px;
+  font-size: 1.1rem;
+  border: 2px solid #003764;
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  outline: none;
+}
+
+.search-button {
+  background: #003764;
+  border: 2px solid #003764;
+  border-left: none;
+  padding: 0 16px;
+  height: 48px;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.search-button:hover,
+.search-button:focus-visible {
+  background: #002742;
+}
+
+/* size the inline search svg and make it layout-stable */
+.search-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* Prefer currentColor SVGs; fallback filter if nicht möglich */
+.search-button .search-icon {
+  filter: brightness(0) saturate(100%) invert(100%);
+}
+
+/* === Main navigation === */
+.main-nav {
+  background: #003764;
+  width: 100%;
+}
+
+.main-nav ul {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 12px 16px;
+  margin: 0;
+}
+
+.main-nav a {
+  color: #fff;
+  text-decoration: underline; /* Link bleibt erkennbar */
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  text-decoration: none;  /* Unterstreichung nicht entfernen */
+}
+
+/* === More menu (overflow) === */
+.more {
+  position: relative;
+  z-index: 3000;
+  display: none; /* Standard: ausgeblendet */
+}
+.more details { position: relative; }
+
+.more summary {
+  cursor: pointer;
+  list-style: none;
+}
+.more summary::-webkit-details-marker { display: none; }
+.more summary:focus-visible { outline: 3px solid #ffeb3b; outline-offset: 3px; }
+
+.more-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;                 /* rechts ausrichten, damit nichts raussteht */
+  left: auto;
+  width: max-content;
+  max-width: min(92vw, 22rem);
+  overflow-wrap: anywhere;
+
+  background: #fff;
+  color: #003764;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+  margin-top: 4px;
+  padding: 0;
+  list-style: none;
+  z-index: 4000; /* über allem im Header */
+}
+
+.more-menu li a {
+  display: block;
+  padding: 10px 14px;
+  color: #003764;
+  text-decoration: none;
+}
+.more-menu li a:hover,
+.more-menu li a:focus-visible {
+  background: #e6eef7;
+}
+
+/* „Mehr“ nur bei ~200% Zoom bzw. ≤600px Breite einblenden */
+@media (max-width: 600px) {
+  .hide-on-narrow { display: none; }
+  .more { display: block; }
+}
+
+/* Header-Right-Links bei schmaler Breite ausblenden */
+@media (max-width: 900px) {
+  .header-links { display: none; }
+}
+
+@media (max-width: 400px) {
+  .logo { font-size: 1.6rem; }
+  .search-input { font-size: 1rem; }
+  .search-button { height: 44px; }
+}
+
+/* === Main hero area with background image === */
+.sprechstunden-notaufnahme {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+  padding: 16px;
+  margin: 0 auto 24px;
+  max-width: 1200px;
+}
+
+.sprechstunden-notaufnahme::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("images/hero.jpg") center/cover no-repeat;
+  opacity: 0.85;
+  z-index: -2;
+  border-radius: 8px;
+}
+.sprechstunden-notaufnahme::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 60%, rgba(231,238,244,1) 100%);
+  z-index: -1;
+  border-radius: 8px;
+}
+
+/* === Cards === */
+article.sprechstunden,
+article.notaufnahme {
+  border-radius: 6px;
+  padding: 24px;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(0,0,0,.18);
+  backdrop-filter: saturate(1.05);
+}
+
+article.sprechstunden { background: #ffffff; }
+article.notaufnahme   { background: #ffffff; }
+
+.sprechstunden h1,
+.notaufnahme h1 {
+  margin: 0 0 8px;
+  text-align: left;
+  font-size: 21.83px;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+.sprechstunden > p,
+.notaufnahme > p {
+  margin: 0 0 20px;
+  text-align: left;
+  font-size: clamp(0.95rem, 1.7vw, 1.1rem);
+  font-weight: 600;
+  opacity: .95;
+}
+
+/* Make Offene Sprechstunden text use the requested blue */
+.sprechstunden h1 { color: #003764; }
+.sprechstunden > p { color: #003764; font-weight: 400; opacity: 1; }
+
+/* === Two-column inner layout with vertical divider === */
+.orte {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.ort h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 800;
+  text-align: left;
+}
+.orte .ort + .ort {
+  border-left: 2px solid rgba(255,255,255,0.45);
+  padding-left: 32px;
+}
+
+/* Defensive override: remove any generated separators (commas) */
+.ort h2::after,
+.ort .icon-row:first-of-type::after { content: none !important; }
+
+/* === Icon rows + links === */
+.icon-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.icon-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  outline: 2px solid rgba(255,255,255,0.35);
+}
+.icon-label img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+  filter: none; /* default: show the image as-is (fallback) */
+}
+
+/* Mask-Varianten: erst Standard anzeigen, dann mit @supports auf Masken umschalten */
+.icon-label[aria-label="Telefon"],
+.icon-label[aria-label="Adresse"] {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background: transparent;
+  outline: none;
+}
+
+/* Fallback: IMG bleibt sichtbar (kein display:none hier) */
+@supports (mask: url("icons/ion_call.svg")) or (-webkit-mask: url("icons/ion_call.svg")) {
+  .icon-label[aria-label="Telefon"] {
+    -webkit-mask: url("icons/ion_call.svg") no-repeat center / contain;
+    mask: url("icons/ion_call.svg") no-repeat center / contain;
+    background-color: #003764;
+  }
+  .icon-label[aria-label="Adresse"] {
+    -webkit-mask: url("icons/location.svg") no-repeat center / contain;
+    mask: url("icons/location.svg") no-repeat center / contain;
+    background-color: #003764;
+  }
+  .icon-label[aria-label="Telefon"] img,
+  .icon-label[aria-label="Adresse"] img {
+    display: none; /* nur ausblenden, wenn Masken unterstützt werden */
+  }
+}
+
+.icon-text { display: none; } /* keep for SR only if needed */
+
+/* Link-Farben in Karten (generisch – wird unten in der Sektion überschrieben) */
+.ort a {
+  color: #fff;
+  text-decoration: underline;
+  font-weight: 700;
+}
+.ort a:hover, .ort a:focus-visible {
+  text-decoration: none;
+  outline: none;
+}
+
+/* Präzise Blauwerte im Sektionskontext */
+.sprechstunden-notaufnahme .ort a {
+  color: #003764;
+  font-size: 20px;
+  font-family: Arial, sans-serif;
+  font-weight: 400;
+  text-decoration: underline;
+  line-height: 28px;
+  word-wrap: break-word;
+}
+
+/* === Info boxes below (white cards over light gray) === */
+/* (Duplikat entfernt & zusammengeführt) */
+.info-boxes {
+  background: #e7eef4;
+  padding: 24px 16px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.info-box a {
+  display: block;
+  background: #fff;
+  color: #003764;
+  border-radius: 6px;
+  padding: 20px 24px;
+  box-shadow: 0 10px 20px rgba(0,0,0,.12);
+  text-decoration: underline;
+  min-height: 160px;
+  position: relative;
+}
+.info-box h3 {
+  margin: 0 0 8px;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  text-decoration: underline;
+}
+/* When the user hovers the link, remove underline from heading */
+.info-box a:hover h3 {
+  text-decoration: none;
+}
+
+/* Keep underline for keyboard focus */
+.info-box a:focus-visible h3 {
+  text-decoration: underline;
+}
+.info-box p { margin: 0; font-weight: 600; }
+.info-box a span[aria-hidden="true"] {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: inline-grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  border-radius: 999px;
+  background: #0e3a5a;
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+
+/* === Responsive & 400% zoom friendliness === */
+@media (max-width: 900px) {
+  .sprechstunden-notaufnahme { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  /* Ensure underlines disappear while hovering/focusing for related nav and
+     action links. This targets the main nav, the overflow "Mehr" menu items,
+     the address/phone links and the info box links so the underline is removed
+     on hover (matches your request). */
+  .main-nav a:hover,
+  .main-nav a:focus,
+  .more-menu li a:hover,
+  .more-menu li a:focus,
+  .ort a:hover,
+  .ort a:focus,
+  .info-box a:hover,
+  .info-box a:focus {
+    text-decoration: none;
+    padding-left: 0;
+    border-top: 2px solid rgba(255,255,255,0.35);
+    padding-top: 16px;
+  }
+}
+@media (max-width: 520px) {
+  .info-boxes { grid-template-columns: 1fr; }
+}
+
+/* === Skip link – robust & sichtbar bei Fokus === */
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  background: #fff;
+  color: #005eb8;
+  padding: 8px 16px;
+  z-index: 1000;
+  border-radius: 4px;
+  border: 2px solid #005eb8;
+  font-weight: bold;
+  text-decoration: none;
+  transition: none;
+}
+.skip:focus,
+.skip:focus-visible {
+  position: fixed;
+  left: 10px;
+  top: 10px;
+  outline: none;
+}
+
+/* === Accessible focus outlines (statt Hintergrundwechsel) === */
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 3px solid #ffeb3b;
+  outline-offset: 3px;
+}
+:where(a, button, input, textarea, select):focus {
+  outline: 3px solid #ffeb3b;   /* Fallback */
+  outline-offset: 3px;
+}
+
+/* === Unified style for language links === */
+.sign-language,
+.plain-language,
+.language {
+  color: #003764;
+  background: none;
+  border: none;
+  text-align: center;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: text-decoration 0.2s, color 0.2s;
+}
+.sign-language:focus-visible,
+.plain-language:focus-visible,
+.language:focus-visible {
+  outline: 3px solid #ffeb3b; outline-offset: 3px;
+}
+.sign-language:hover,
+.plain-language:hover,
+.language:hover { text-decoration: none; }
+
+/* === Precise styles for the sprechstunden-notaufnahme section === */
+.sprechstunden-notaufnahme,
+.sprechstunden-notaufnahme * { box-sizing: border-box; }
+
+/* Notaufnahme heading (pill area text) */
+.sprechstunden-notaufnahme .notaufnahme > h1 {
+  color: #E20026; /* ohne !important, spezifischer Selektor */
+  font-size: 21.83px;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  line-height: 32px;
+  word-wrap: break-word;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+/* small description lines under Notaufnahme */
+.sprechstunden-notaufnahme .notaufnahme p {
+  color: #003764;
+  font-size: 19px;
+  font-family: Arial, sans-serif;
+  font-weight: 400;
+  line-height: 28px;
+  word-wrap: break-word;
+}
+
+/* City headings */
+.sprechstunden-notaufnahme .ort h2 {
+  color: #003764;
+  font-size: 21.83px;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  line-height: 32px;
+  word-wrap: break-word;
+}
+
+/* Notfall icon sizing next to heading */
+.notfall-icon {
+  width: 1em; /* match the H1 font-size */
+  height: 1em;
+  display: inline-block;
+  background-color: #E20026;
+  -webkit-mask-image: url("icons/notfall.svg");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-image: url("icons/notfall.svg");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  mask: url("icons/notfall.svg") no-repeat center / contain;
+  background-size: contain;
+}
+
+/* === Motion & high-contrast preferences === */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+@media (forced-colors: active) {
+  .more-menu, .info-box a, .search-button, .icon-label {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+/* === Unified underline behavior for all link types === */
+
+/* ✅ Default: all links are underlined */
+a,
+.info-box h3 {
+  text-decoration: underline;
+}
+
+/* ✅ Hover: underline disappears visually */
+a:hover,
+.info-box a:hover h3 {
+  text-decoration: none;
+}
+
+/* ✅ Keyboard focus: underline stays visible */
+a:focus-visible,
+.info-box a:focus-visible h3 {
+  text-decoration: underline;
+}
+
+/* ✅ Exception: “Mehr” menu hover stays readable (blue highlight) */
+.more-menu li a:hover {
+  background: #e6eef7;
+  text-decoration: none;
+}
+
+/* ✅ Info-box links keep subtle visual feedback */
+.info-box a:hover {
+  box-shadow: 0 12px 24px rgba(0,0,0,.18);
+}
+
+/* ✅ Don’t underline arrows (decorative symbols) */
+.info-box a span[aria-hidden="true"] {
+  text-decoration: none;
+}
+/* === Phone and address links underline behavior === */
+
+/* Default: underlined and readable */
+.ort a {
+  text-decoration: underline;
+  color: #003764;
+}
+
+/* Hover: remove underline for visual feedback */
+.ort a:hover {
+  text-decoration: none;
+}
+
+/* Keyboard focus: keep underline (accessibility) */
+.ort a:focus-visible {
+  text-decoration: underline;
+  outline: 3px solid #ffeb3b;
+  outline-offset: 3px;
+}
